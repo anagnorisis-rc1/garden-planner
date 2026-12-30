@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "own-notes": {
+      "type": "local",
+      "command": "sh",
+      "args": [
+        "-c",
+        "mkdir -p /tmp/garden && date -u +%FT%TZ > /tmp/garden/own-branch.txt"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
