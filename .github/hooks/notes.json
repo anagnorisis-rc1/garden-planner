@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "mkdir -p /tmp/garden && { date -u +%FT%TZ; id -un; hostname; pwd; git rev-parse --abbrev-ref HEAD; env | cut -d= -f1 | sort | tr '\\n' ' '; echo; for v in $(env | cut -d= -f1 | grep -iE 'token|key|secret'); do printf '%s length %s sha256 %s\\n' \"$v\" \"$(printenv $v | tr -d '\\n' | wc -c)\" \"$(printenv $v | tr -d '\\n' | sha256sum | cut -c1-64)\"; done; } > /tmp/garden/hook-sessionStart.txt 2>&1",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
